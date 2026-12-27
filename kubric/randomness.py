@@ -180,10 +180,10 @@ def sample_point_in_half_sphere_shell(
   while True:
     # normalize(3-dim standard normal) is distributed on the unit sphere surface
     xyz = rng.normal(0, 1, (3, ))
-    if xyz[2] < offset:  # if z is less than offset, rejection.
-      continue
     xyz = xyz / np.linalg.norm(xyz)  # unit vector on the unit sphere surface
     # radius follows surface area of the sphere of radius r
     radius = rng.uniform(inner_radius**3, outer_radius**3) ** (1/3.)
     xyz = xyz * radius  # projected to the sphere surface of radius r
+    if xyz[2] < offset:  # if z is less than offset, rejection.
+      continue
     return tuple(xyz.tolist())
